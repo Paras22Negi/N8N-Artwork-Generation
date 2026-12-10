@@ -22,6 +22,10 @@ workflow: the same SOP (standard operating procedure, the packaging rulebook) ch
 
 <!-- DEMO_VIDEO -->
 
+
+https://github.com/user-attachments/assets/6eefa27c-8fa0-42b9-a82b-525bede4ffee
+
+
 ## Try it
 
 ```bash
