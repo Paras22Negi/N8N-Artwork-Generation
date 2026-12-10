@@ -20,11 +20,11 @@ workflow: the same SOP (standard operating procedure, the packaging rulebook) ch
 | [`config/`](config/) | A **fully synthetic** sample request and leaflet (fictional product, fake codes) |
 | [`docs/`](docs/) | [Architecture](docs/ARCHITECTURE.md) · [How it evolved](docs/EVOLUTION.md) |
 
-<!-- DEMO_VIDEO -->
+## Demo video
 
+Illustrated walkthrough on the synthetic sample, plus redacted footage of a real run (2:54).
 
 https://github.com/user-attachments/assets/6eefa27c-8fa0-42b9-a82b-525bede4ffee
-
 
 ## Try it
 
