@@ -1,0 +1,55 @@
+{
+  "body": {
+    "_comment": "SYNTHETIC example. Field names match the production webhook; every value is made up (brand, product, codes, registrations, barcode in the unassigned 200 prefix).",
+    "function_version": "DEMO-V1",
+    "record_id": "0000000000000000001",
+    "art_folder_id": "",
+    "ac_reference": "0000",
+    "country": "Guatemala",
+    "product_code": "00001",
+    "d_code": "2001234567893",
+    "dosage_form": "Oral-Capsule",
+    "packing": "10x10",
+    "composition": "Each hard gelatin capsule contains: \nAmoxicillin Trihydrate B.P. \nEq. to Amoxicillin..........500 mg \nExcipients...........................q.s. \nApproved colour used in empty capsule shells.",
+    "art_creation": {
+      "type": "Artwork",
+      "art_languages": ["Spanish", "English"],
+      "printing_overlay": ["UV", "Varnish"],
+      "version": 1,
+      "form_presentation": "Commercial",
+      "art_folder_url": "",
+      "product_name": "AMOXICILLIN ExamplePharma 500 mg Capsules",
+      "item_type": "Branded",
+      "pack_type": "ALU PVC Blister",
+      "generic_name": "AMOXICILLIN ExamplePharma 500 mg Capsules",
+      "package": "1's"
+    },
+    "packing_inclusions": ["Outer Carton", "Pack Insert"],
+    "art_components": [
+      { "row_id": "1", "component": "Outer Carton", "attributes": ["Side Open - Side Open"], "style": "Side Open - Side Open", "tracks": "", "print_action": ["UV", "Varnish"], "length": 120, "width": 70, "height": 70 },
+      { "row_id": "2", "component": "PVC Foil", "attributes": ["Side Open - Side Open", "Track 2"], "style": "Side Open - Side Open", "tracks": "2", "print_action": ["UV", "Varnish"], "length": 220, "width": 118, "height": "" }
+    ],
+    "product_name": "AMOXICILLIN ExamplePharma 500 mg Capsules",
+    "generic_name": "Amoxicillin Capsules BP 500mg",
+    "generic": "Amoxicillin Capsules BP 500mg",
+    "presentation": "Commercial",
+    "product_use_type": "Commercial",
+    "spanish": "AMOXICILINA ExamplePharma 500 mg Cápsulas",
+    "stacking": "10x10",
+    "pack_type": "ALU PVC Blister",
+    "composition1": "Each hard gelatin capsule contains: \nAmoxicillin Trihydrate B.P. \nEq. to Amoxicillin..........500 mg \nExcipients...........................q.s. \nApproved colour used in empty capsule shells.",
+    "shelf_life_months": 24,
+    "qqf_data_available": false,
+    "pil_data_available": false,
+    "pil_spanish_data_available": true,
+    "pil_spanish_download_url": "",
+    "drc_registrations": [
+      { "drc_country": "Guatemala", "registration_records": [{ "registration_number": "PF-00000", "registration_country": "Guatemala" }] },
+      { "drc_country": "Honduras", "registration_records": [{ "registration_number": "HN-M-0000-0000", "registration_country": "Honduras" }] },
+      { "drc_country": "El Salvador", "registration_records": [{ "registration_number": "F000000000000", "registration_country": "El Salvador" }] },
+      { "drc_country": "Dominican Republic", "registration_records": [{ "registration_number": "RM0000-0000", "registration_country": "Dominican Republic" }] }
+    ],
+    "art_queries": [],
+    "additional_data": { "qqf_spanish_data_available": false, "hospital_use": false }
+  }
+}
