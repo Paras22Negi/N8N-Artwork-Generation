@@ -105,6 +105,39 @@ n8n · JavaScript (about 5,000 lines in modules, bundled into one Code node of ~
 DeepSeek V4 Flash via OpenRouter (leaflet facts and an English reference copy) · Python extractor + Chromium on Zoho
 Catalyst AppSail (Docker) · Zoho Creator, WorkDrive · CorelDRAW (designers' import)
 
+## Side note: experience and pathway
+
+**First approach**
+- Before writing any layout code I checked whether the artwork could be produced directly as a CorelDRAW file. CorelDRAW has no cloud API. It only offers desktop macros and a few young community MCP servers, all of which need the app open on Windows. The API-driven design tools I looked at (InDesign API, Illustrator scripting, Canva autofill) can't write CDR. So the workflow produces a vector PDF that designers import into CorelDRAW instead of a CDR file.
+- The first AI step only read the diluent for dry-powder injections, through a plain HTTP call. The same day it became the general extract → verify → retry chain for route and diluent. In that first version, turning the model's reasoning off was what stopped the empty answers on a long leaflet. I then moved both calls to n8n AI Agent nodes so they match how my review workflow is built. In those nodes a larger output-token limit does the job that the reasoning switch did before.
+
+**What broke in production**
+- **Fonts CorelDRAW couldn't match.** The font names in the PDF were right, but CorelDRAW still asked for a missing font. The cause was the Chromium bundled with Playwright, which wrote every font as Type 3 on Linux. The PDF service now uses the Linux distribution's own Chromium, which embeds normal TrueType fonts, and its build fails if a test PDF contains a Type 3 font. Before that, PDF conversion failed on the host altogether. The host runs the container under a different home folder, and the browser had been installed where that folder couldn't find it. The smoke test now runs with the host's home folder.
+- **Test runs overloaded the shared extractor.** Every creation run started the full AI review straight away, and the review's extractor ran on one instance that never scaled out. On one morning most of the extractor's timeouts came from creation test runs re-sending the same few artworks, and the real reviews caught in that queue had to be re-sent. I added a random 3–10 minute wait before the trigger, then switched the trigger off for testing.
+- **Insert numbering disappeared.** Designers had to retype the list numbers on the insert after import. The PDF wasn't the problem: the leaflet reader ignored Word's automatic numbering, which Word stores apart from the paragraph text. The reader now rebuilds the bullets and numbers.
+- **Two diluents, different answers.** One injectable's leaflet gives one diluent for intramuscular use and another for intravenous use, and the model picked a different one on different runs. My first fix told it to always take the intravenous one. That made runs consistent, but it dropped a line the approved carton has. The final fix was to stop picking. The carton now prints a bold "Reconstitución:" heading with one labelled line per route, like the approved carton. When a leaflet gives only a minimum or a range of volume, the line keeps its blanks and is flagged rather than filled in.
+- **A "success" that didn't show.** The English PDF link went to its own record field and Zoho replied "Data Updated Successfully", yet the field looked empty. The report the workflow writes through didn't include that column. The fix was to add the column to the report in Zoho; the workflow itself didn't change.
+
+**Trade-offs I chose**
+- Where the SOP, the approved files and the review disagreed, I recorded one ruling per conflict instead of deciding run by run. Examples:
+  - header text at 8 pt with a 1 pt border, as the review and the approved files use, instead of the SOP's outdated 11 pt / 0.5 pt;
+  - narrow Top Open cartons skip an SOP width rule that is due to be corrected;
+  - correct Spanish accents are kept even where the SOP leaves them out.
+- I built two foil versions where turned tracks carried their dimensions with them: one turned the whole drawing, the other turned each track's slot. Then the packaging managers ruled that sizes stay fixed on the page. Both versions are still in the code, switched off.
+- n8n has no built-in HTML-to-PDF node, and the community node sends the HTML to an outside paid service. I kept rendering on my own service, so the artwork stays in-house and each page keeps its own size.
+- At first, test reviews of the generated PDFs went through the shared live AI review. That cost tokens, wrote reports onto real records, and its PDF extraction misread the structure of our generated PDFs, which gave wrong audits. So I stopped doing that and now send the HTML to my quick code-only review instead.
+
+**What I learned**
+- Deploy one node at a time. My script rebuilt the whole workflow from files, which would wipe changes made in the n8n editor, such as the Wait node. So I switched to patching single nodes, and I back up first, because saving an active workflow also publishes it.
+- Many problems were data, not code: records with no Spanish formula or leaflet, requests with no component rows (only the insert gets built), and a 12-digit barcode. Document links in saved requests expire, so old runs can't be replayed live with their leaflets. The Zoho comment is where these gaps show up for someone to fix.
+
+**Where it could go next**
+- I set up nightly audit sessions that only propose changes. They check each day's runs against the SOP and the quick review and log findings to data tables. Their first findings included wrong verdicts in the quick review, which were then fixed, and real artwork gaps such as an undeclared sugar.
+- Open items:
+  - a company glossary for Spanish ingredient names, to replace the built-in dictionary;
+  - rules that check the English copy (the quick review checks Spanish only);
+  - a reconstitution template that accepts a volume range or a minimum, since several leaflets for one antibiotic class give no single volume.
+
 ## What's a placeholder
 
 Everything company-specific is replaced, and the code still runs:

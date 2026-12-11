@@ -476,7 +476,7 @@ function buildCarton(c) {
     }
   }
 
-  // ---- header (SOP 2.1.1, English only, 11 pt): approved rows incl. Presentation + Pantone swatches
+  // ---- header (SOP 2.1.1, English only; set at 8 pt with a 1 pt border, see 03_render_html.js): approved rows incl. Presentation + Pantone swatches
   const hp = c.header_pairs || {};
   const pres = spec.hospital ? 'Hospital Use' : 'Commercial';
   const nameLines = wrap([{ t: spec.trade_name_en || spec.trade_name }], 62 - 2.5, 11).lines.length;
